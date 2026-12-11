@@ -279,7 +279,8 @@ export function UsageSettingsContent(): React.JSX.Element {
   useEffect(() => {
     void refresh()
     const timer = window.setInterval(() => { void refresh() }, refreshInterval)
-    return () => { requestId.current++; window.clearInterval(timer) }
+    // Incrementing the counter at cleanup time invalidates in-flight refreshes on purpose.
+    return () => { requestId.current++; window.clearInterval(timer) } // eslint-disable-line react-hooks/exhaustive-deps
   }, [refresh])
 
   return (

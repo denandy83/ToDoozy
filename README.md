@@ -128,3 +128,5 @@ See the [security and sync rollout guide](docs/security-optimization-2026-10-30.
 | **Per-integration defaults** | Telegram Bot and iOS Shortcut each have their own default project |
 | **Remote MCP server** | Access ToDoozy's MCP tools remotely via Supabase Edge Function |
 | **Natural language dates** | Type "tomorrow", "next Monday", "every 2 weeks" — parsed automatically |
+| **Supabase usage analytics** | Settings → Usage: host disk and swap metrics plus this Mac's Supabase requests by source and endpoint |
+| **API documentation** | Settings → Integrations → API Docs: copyable Claude guide and live OpenAPI specification |

@@ -2,7 +2,9 @@ const projectId = '00000000-0000-4000-8000-000000000001'
 const taskId = '00000000-0000-4000-8000-000000000002'
 const labelId = '00000000-0000-4000-8000-000000000003'
 
-export function todoozyApiGuide(origin: string) {
+export function todoozyApiGuide(origin: string): {
+  baseUrl: string; specification: string; snapshot: string; batch: string; text: string
+} {
   const baseUrl = new URL('/functions/v1/todoozy-api/v1', origin).href
   const specification = `${baseUrl}/openapi.json`
   const snapshot = JSON.stringify({ project_id: projectId, limit: 100 }, null, 2)

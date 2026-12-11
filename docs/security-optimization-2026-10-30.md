@@ -124,14 +124,18 @@ comparable baseline/candidate deployment windows are still required.
 ## Persistent diagnostics
 
 The app records minute aggregates of its Supabase HTTP requests: allowlisted
-route/method, request/error counts, time to response headers, declared response
-Content-Length and unknown response sizes. It does not inspect response bodies,
-record query values/tokens or count Realtime WebSocket messages. Declared bytes
+route/method, a coarse workload source (sign-in/session, workspace activity,
+startup/recovery catch-up, or other app activity), request/error counts, time to
+response headers, declared response Content-Length and unknown response sizes.
+It does not inspect response bodies, record query values/tokens or count
+Realtime WebSocket messages. Declared bytes
 are not measured wire throughput. Requests completing in a later interval are
 counted in that interval.
 
 `diagnostics.db` under Electron's userData stores at most 10,080 aggregates for
-seven days, with file mode 0600. Recent history is restored into the Logs view.
+seven days, with file mode 0600. Recent history is restored into the Logs view
+and feeds the last-hour request table in Settings → Usage; aggregates recorded
+by earlier builds appear there without a source label.
 This is local aggregate history; it does not upload logs or write to Supabase.
 History belongs to the OS user profile and is shared across app sign-ins; it is
 not partitioned by Supabase account. Clearing the visible Logs list does not
