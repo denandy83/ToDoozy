@@ -8,6 +8,7 @@ import { getSupabase } from '../../lib/supabase'
 import { shouldForceDelete } from '../../shared/utils/shiftDelete'
 import { hashApiKey } from '../../../../shared/hashApiKey'
 import { McpSettingsContent } from './McpSettingsContent'
+import { ApiDocumentationContent } from './ApiDocumentationContent'
 
 const SUPABASE_URL = 'https://znmgsyjkaftbnhtlcxrm.supabase.co'
 const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpubWdzeWprYWZ0Ym5odGxjeHJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM4MjA2MTUsImV4cCI6MjA4OTM5NjYxNX0.FzDK5NRvauwrwgM7oaMqZqosYaY2nSeBlFsSQfzoDM0'
@@ -195,7 +196,7 @@ export function IntegrationsSettingsContent(): React.JSX.Element {
   }, [doRevokeApiKey, apiKey, addToast])
 
   const iosDefaultProject = useSetting('ios_shortcut_default_project')
-  const [subTab, setSubTab] = useState<'telegram' | 'shortcut' | 'mcp'>('telegram')
+  const [subTab, setSubTab] = useState<'telegram' | 'shortcut' | 'mcp' | 'api'>('telegram')
 
 
   return (
@@ -225,7 +226,7 @@ export function IntegrationsSettingsContent(): React.JSX.Element {
 
       {/* ── Sub-tabs ── */}
       <div className="flex gap-1 border-b border-border">
-        {(['telegram', 'shortcut', 'mcp'] as const).map((tab) => (
+        {(['telegram', 'shortcut', 'mcp', 'api'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setSubTab(tab)}
@@ -235,10 +236,12 @@ export function IntegrationsSettingsContent(): React.JSX.Element {
                 : 'text-muted hover:text-foreground'
             }`}
           >
-            {tab === 'telegram' ? 'Telegram Bot' : tab === 'shortcut' ? 'iOS Shortcut' : 'MCP Server'}
+            {tab === 'telegram' ? 'Telegram Bot' : tab === 'shortcut' ? 'iOS Shortcut' : tab === 'mcp' ? 'MCP Server' : 'API Docs'}
           </button>
         ))}
       </div>
+
+      {subTab === 'api' && <ApiDocumentationContent origin={SUPABASE_URL} />}
 
       {/* ══════════════ TELEGRAM BOT ══════════════ */}
       {subTab === 'telegram' && (

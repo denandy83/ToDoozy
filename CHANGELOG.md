@@ -6,7 +6,9 @@ All bug fixes and changes to ToDoozy. Most recent first.
 
 ## v1.11.2
 
+- **Integration API documentation** — Copy a guide for Claude from Settings → Integrations → API Docs. It includes a link to the live OpenAPI specification and examples for the shared project changes and batch task update actions.
 - **Supabase Usage** — See disk rates, one-hour peaks, system-disk activity alongside swap, and this Mac’s HTTP requests by source and endpoint. Host metrics use the private collector when configured.
+- **Supabase I/O savings plan** — Quantified, conditional proposals for reducing sync and API request counts, with the matched-window measurements behind them, in the [Supabase I/O savings plan](docs/supabase-io-savings-plan.md).
 
 ## v1.11.1
 
