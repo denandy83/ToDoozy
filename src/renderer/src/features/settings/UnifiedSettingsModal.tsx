@@ -12,10 +12,11 @@ import { TimerSettingsContent } from './TimerSettingsContent'
 import { IntegrationsSettingsContent } from './IntegrationsSettingsContent'
 import { AboutSettingsContent } from './AboutSettingsContent'
 import { LogsSettingsContent } from './LogsSettingsContent'
+import { UsageSettingsContent } from './UsageSettingsContent'
 import { WhatsNewDot } from './WhatsNewSettingsContent'
 import { ProfileSettingsContent } from './ProfileSettingsContent'
 
-type Tab = 'profile' | 'general' | 'projects' | 'appearance' | 'labels' | 'timer' | 'integrations' | 'logs' | 'about'
+type Tab = 'profile' | 'general' | 'projects' | 'appearance' | 'labels' | 'timer' | 'integrations' | 'usage' | 'logs' | 'about'
 
 interface UnifiedSettingsModalProps {
   open: boolean
@@ -94,6 +95,7 @@ export function UnifiedSettingsModal({
     { key: 'general', label: 'General' }, { key: 'projects', label: 'Projects' },
     { key: 'appearance', label: 'Appearance' }, { key: 'labels', label: 'Labels' },
     { key: 'timer', label: 'Timer' }, { key: 'integrations', label: 'Integrations' },
+    { key: 'usage', label: 'Usage' },
     { key: 'logs', label: 'Logs' }, { key: 'about', label: 'About' }
   ]
 
@@ -150,6 +152,7 @@ export function UnifiedSettingsModal({
           {activeTab === 'labels' && <LabelSettingsContent />}
           {activeTab === 'timer' && <TimerSettingsContent />}
           {activeTab === 'integrations' && <IntegrationsSettingsContent />}
+          {activeTab === 'usage' && <UsageSettingsContent />}
           {activeTab === 'logs' && <LogsSettingsContent />}
           {activeTab === 'about' && <AboutSettingsContent />}
         </div>

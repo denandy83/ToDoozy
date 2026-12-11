@@ -2,7 +2,8 @@ export interface HostMetricsSample {
   observedAt: string
   scrapeOk: boolean
   stale: boolean
-  disks: Array<{ device: string; readIops: number|null; writeIops: number|null; readBytesPerSecond: number|null; writeBytesPerSecond: number|null; busyFraction: number|null }>
+  elapsedSeconds: number|null
+  disks: Array<{ device: string; volumes: Array<'/' | '/data'>; readIops: number|null; writeIops: number|null; readBytesPerSecond: number|null; writeBytesPerSecond: number|null; busyFraction: number|null }>
   cpuIowaitPercent: number|null
   memoryUsedBytes: number|null
   swapUsedBytes: number|null
@@ -23,8 +24,11 @@ export function sanitizeHostMetrics(raw: unknown, now = Date.now()): HostMetrics
   const scrapeOk=value.scrape_ok===true
   return { observedAt:new Date(value.observed_at).toISOString(),scrapeOk,
     stale: now-Date.parse(value.observed_at)>180_000 || Date.parse(value.observed_at)-now>60_000,
+    elapsedSeconds:scrapeOk?numeric(value.elapsed_seconds):null,
     disks:scrapeOk?Object.entries(disks).filter(([device])=>/^[a-zA-Z0-9_-]{1,40}$/.test(device)).slice(0,10).map(([device,d])=>({
-      device,readIops:numeric(d?.read_iops),writeIops:numeric(d?.write_iops),
+      device,volumes:['/', '/data'].filter((mount): mount is '/' | '/data' =>
+        Array.isArray(d?.mountpoints) && d.mountpoints.includes(mount)),
+      readIops:numeric(d?.read_iops),writeIops:numeric(d?.write_iops),
       readBytesPerSecond:numeric(d?.read_bytes_per_second),writeBytesPerSecond:numeric(d?.write_bytes_per_second),busyFraction:numeric(d?.busy_fraction)
     })):[],
     cpuIowaitPercent:scrapeOk?numeric(metrics.cpu_iowait_percent):null,

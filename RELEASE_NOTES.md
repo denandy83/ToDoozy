@@ -4,6 +4,12 @@ User-facing changes by date. Most recent first.
 
 ---
 
+## v1.11.2
+
+- Open **Settings → Integrations → API Docs** to copy examples and permission instructions for Claude. The page checks the live specification for the shared project changes and batch task update actions.
+- Open **Settings → Usage** to see how much Supabase disk activity comes from the system and database volumes, as well as requests from startup and recovery sync, workspace activity, and sign-in on this Mac. The host view uses a separately configured private collector.
+- The [Supabase I/O savings plan](docs/supabase-io-savings-plan.md) documents the measured requests, swap and disk activity behind the proposed sync and API optimizations, as conditional estimates to review.
+
 ## v1.11.1
 
 - Sharing and invitations have stronger access checks, with safer handling when accounts or projects change.

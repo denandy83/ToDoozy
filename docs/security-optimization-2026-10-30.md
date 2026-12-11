@@ -124,14 +124,18 @@ comparable baseline/candidate deployment windows are still required.
 ## Persistent diagnostics
 
 The app records minute aggregates of its Supabase HTTP requests: allowlisted
-route/method, request/error counts, time to response headers, declared response
-Content-Length and unknown response sizes. It does not inspect response bodies,
-record query values/tokens or count Realtime WebSocket messages. Declared bytes
+route/method, a coarse workload source (sign-in/session, workspace activity,
+startup/recovery catch-up, or other app activity), request/error counts, time to
+response headers, declared response Content-Length and unknown response sizes.
+It does not inspect response bodies, record query values/tokens or count
+Realtime WebSocket messages. Declared bytes
 are not measured wire throughput. Requests completing in a later interval are
 counted in that interval.
 
 `diagnostics.db` under Electron's userData stores at most 10,080 aggregates for
-seven days, with file mode 0600. Recent history is restored into the Logs view.
+seven days, with file mode 0600. Recent history is restored into the Logs view
+and feeds the last-hour request table in Settings → Usage; aggregates recorded
+by earlier builds appear there without a source label.
 This is local aggregate history; it does not upload logs or write to Supabase.
 History belongs to the OS user profile and is shared across app sign-ins; it is
 not partitioned by Supabase account. Clearing the visible Logs list does not
@@ -158,8 +162,9 @@ delete the retained journal, whose recent entries return on restart.
    `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SERVICE_KEY`.
    Do not copy the key into a new plaintext file merely to run this command.
 4. Take at least two successful samples, 60 seconds apart. The first counter
-   sample has unknown rates. Inspect `host-latest.json` and the app's Logs view
-   for timestamped summaries. Missing/reset counters remain unknown; scrape
+   sample has unknown rates. Open **Settings → Usage** to see system and database
+   disk rates, one-hour peaks, swap activity, and this Mac's HTTP request counts.
+   The screen reads local samples. Missing/reset counters remain unknown; scrape
    failures and samples older than three minutes are marked unavailable/stale;
    timestamps over one minute in the future are also marked stale. After the
    initial two-sample check succeeds, omit `--samples` for continuous collection.

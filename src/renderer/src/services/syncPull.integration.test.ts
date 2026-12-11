@@ -531,6 +531,7 @@ it('retries personal catch-up on an already joined channel and coalesces concurr
   await Promise.resolve();await Promise.resolve()
   rows.tasks=[{id:'missed-personal',project_id:projectId,status_id:'open',owner_id:'u',title:'Missed personal task',created_at:'2026-10-31T00:00:00Z',updated_at:'2026-10-31T00:00:00Z'}]
   finish();await Promise.all([first,...rest])
+  expect(captureSyncContext).toHaveBeenCalledWith(expect.any(Function), 'catch-up')
   expect(repo.tasks.findById('missed-personal')?.title).toBe('Missed personal task')
   expect(pageCounts.tasks).toBeLessThanOrEqual(4)
 })

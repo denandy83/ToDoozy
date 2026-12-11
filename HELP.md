@@ -564,6 +564,8 @@ Use **Settings → General → Reconcile** to repair drift between local data an
 
 Open **Settings → Logs** for connection events and Supabase traffic summaries. See [Persistent diagnostics](docs/security-optimization-2026-10-30.md#persistent-diagnostics) for retained data, privacy limits, and optional host metrics setup.
 
+Open **Settings → Usage** for this Mac's Supabase requests over the last hour, grouped by source (startup and recovery sync, workspace activity, sign-in and session, other app activity) and endpoint. When the optional host metrics collector is running, the same screen shows project-wide disk rates per volume, one-hour peaks, and swap activity.
+
 ### Offline support
 - **Personal projects** — fully usable offline. Create, edit, and complete tasks without internet. Changes sync when you reconnect.
 - **Shared projects** — become read-only when offline to prevent conflicts. Full functionality resumes when connected.
@@ -575,7 +577,7 @@ Open **Settings → Logs** for connection events and Supabase traffic summaries.
 ### MCP — AI Integration
 The Model Context Protocol lets Claude (or any MCP-compatible AI) manage your tasks directly through natural language.
 
-**Setup:** Go to **Settings → About → Integrations**. Enable the MCP server and copy the config JSON — paste it into your AI client's MCP configuration.
+**Setup:** Go to **Settings → Integrations → MCP Server**. Enable the MCP server and copy the config JSON — paste it into your AI client's MCP configuration.
 
 **Capabilities:** Full CRUD for tasks, subtasks, projects, labels, and statuses. Search with filters, manage My Day, deploy templates, reorder tasks, and create saved views. AI-made changes appear in the activity timeline alongside user actions. Remote MCP status changes require the project owner; deleting a status requires a replacement in the same project and reassigns its tasks atomically. Task updates reject statuses belonging to another project.
 
@@ -594,8 +596,11 @@ Slash commands check project names first. Prefix a built-in command with `.` (fo
 
 The bot lists active projects you belong to and excludes deleted, archived, and template tasks. My Day shows your own pinned or due/overdue tasks. If it reports that a task was created but labels failed, open that task to retry the labels; sending the task again creates a duplicate.
 
+### ToDoozy API
+**Settings → Integrations → API Docs** documents the HTTP API for external integrations. Copy the ready-made guide for Claude (or any API client), open the full OpenAPI specification, and review examples for the two shared sync actions: `project_changes` (read a project snapshot and incremental changes) and `batch_update_tasks` (update up to 50 tasks in one request). The tab checks the live API and reports whether both actions are available. Requests authenticate with a scoped integration token.
+
 ### Default project per integration
-In **Settings → About → Integrations**, set a default project separately for Telegram and iOS Shortcuts. New tasks from each integration go to their respective default project. iOS Shortcuts can optionally follow the Telegram default.
+In **Settings → Integrations**, set a default project separately for Telegram and iOS Shortcuts. New tasks from each integration go to their respective default project. iOS Shortcuts can optionally follow the Telegram default.
 
 ### File attachments
 See [File Attachments](#file-attachments) for local storage, opening, removal, and Undo.
@@ -620,7 +625,7 @@ Drag it onto the project name in the sidebar. Or open the detail panel — the p
 Open project settings (hover the project name in the sidebar → gear icon) → scroll to the bottom → Delete Project.
 
 **How do I connect an AI assistant (Claude, etc.)?**
-Go to Settings → About → Integrations. Enable the MCP server and copy the config — it gives you the exact JSON to paste into your AI client's MCP configuration.
+Go to Settings → Integrations → MCP Server. Enable the MCP server and copy the config — it gives you the exact JSON to paste into your AI client's MCP configuration.
 
 **How do I change the keyboard shortcut for Quick Add or App Toggle?**
 Go to Settings → General. Click the shortcut field and press your desired key combination.

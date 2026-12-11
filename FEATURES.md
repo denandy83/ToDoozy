@@ -446,6 +446,14 @@ Complete feature inventory grouped by category. Each entry covers what it does, 
 - In-app connection events and traffic summaries: see [Recovery and diagnostics](HELP.md#recovery-and-diagnostics).
 - **Status:** Complete (updated v1.7.0)
 
+### Supabase Usage Analytics
+- Settings > Usage shows project-wide Supabase host disk I/O per volume (system `/` vs database `/data` rates and one-hour peaks) plus swap usage and paging, from the optional host metrics collector
+- Summarizes the system volume's share of measured disk operations over the sampled hour and the swap rate at the system-volume peak
+- "This Mac's Supabase requests": last-hour HTTP request table grouped by workload source (startup and recovery sync, workspace activity, sign-in and session, other app activity) and endpoint, with error counts and reported response sizes
+- Reads only local data (the persistent diagnostics journal and collector samples) — no extra Supabase traffic; auto-refreshes every 30s
+- Retained data and privacy limits: see [Persistent diagnostics](docs/security-optimization-2026-10-30.md#persistent-diagnostics). Optimization proposals built on these measurements: [Supabase I/O savings plan](docs/supabase-io-savings-plan.md)
+- **Status:** Complete (v1.11.2)
+
 ---
 
 ## AI Integration (MCP Server)
@@ -480,6 +488,12 @@ Complete feature inventory grouped by category. Each entry covers what it does, 
 - **Per-integration default project:** Telegram Bot has its own default project setting independent of the global default
 - Telegram ID removal also cleans up from Supabase; settings pulled from Supabase on tab open
 - **Status:** Complete (updated 2026-04-08, Story #56)
+
+### API Documentation
+- Settings > Integrations > API Docs documents the ToDoozy HTTP API (Supabase Edge Function)
+- "Copy for Claude" copies a ready-made integration guide; a link opens the full live OpenAPI specification
+- Inline examples for the shared sync actions `project_changes` and `batch_update_tasks` (API 1.3.0+); the tab checks the live specification and reports whether both actions are available
+- **Status:** Complete (v1.11.2)
 
 ---
 

@@ -30,7 +30,7 @@ export interface SyncProducer {
   scope(): Promise<string>
 }
 
-export function captureSyncProducer(active: () => boolean = () => true): SyncProducer {
+export function captureSyncProducer(active: () => boolean = () => true, source: 'workspace' | 'catch-up' = 'workspace'): SyncProducer {
   const userId = useAuthStore.getState().currentUser?.id
   const readDatabaseScope = (): string | null => {
     const sync = window.api.sync
@@ -95,7 +95,7 @@ export function captureSyncProducer(active: () => boolean = () => true): SyncPro
     if (session.user.id !== userId) throw new Error('Sync session account changed')
     const config = await window.api.auth.getSupabaseConfig()
     await assertDatabase()
-    const transport = supabaseRequestMetrics.wrap(globalThis.fetch, config.url)
+    const transport = supabaseRequestMetrics.wrap(globalThis.fetch, config.url, source)
     createScopedClient = (guard, after = guard) => createClient(config.url, config.anonKey, {
       global: { fetch: async (input, init) => {
         assertCurrent()
@@ -156,8 +156,8 @@ export async function withSyncProducer(operation: (origin: SyncProducer) => Prom
   }
 }
 
-export async function captureSyncContext(active?: () => boolean): Promise<SyncContext> {
-  return syncContextFromProducer(captureSyncProducer(active))
+export async function captureSyncContext(active?: () => boolean, source: 'workspace' | 'catch-up' = 'workspace'): Promise<SyncContext> {
+  return syncContextFromProducer(captureSyncProducer(active, source))
 }
 
 export async function syncContextFromProducer(origin: SyncProducer): Promise<SyncContext> {
