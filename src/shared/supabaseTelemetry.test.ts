@@ -32,3 +32,24 @@ it('retains bounded aggregate history independently of renderer lifetime and rej
     expect(journal.recent()).toHaveLength(1)
   } finally { db.close() }
 })
+
+it('attributes identical endpoints to separate workloads and imports aggregate history from earlier builds', async () => {
+  const db = new DatabaseSync(':memory:')
+  try {
+    const metrics = new RequestMetrics()
+    const url = 'https://synthetic.invalid'
+    const transport: typeof fetch = async () => new Response('[]')
+    await metrics.wrap(transport, url, 'catch-up')(`${url}/rest/v1/tasks`)
+    await metrics.wrap(transport, url, 'workspace')(`${url}/rest/v1/tasks`)
+    await metrics.wrap(transport, url)(`${url}/auth/v1/token`)
+    const journal = new DiagnosticsJournal(db)
+    const sample = metrics.snapshot()
+    journal.append(sample, 'current')
+    journal.append({ ...sample, routes: sample.routes.map(({ source: _source, ...route }) => route) }, 'earlier')
+    expect(journal.recent()[0].routes.map(route => route.source)).toEqual(['catch-up', 'workspace', 'auth'])
+    expect(journal.recent()[0].routes.map(route => route.requests)).toEqual([1, 1, 1])
+    expect(journal.recent()[1].routes.every(route => route.source === undefined)).toBe(true)
+    expect(() => journal.append({ ...sample, routes: [{ ...sample.routes[0], source: 'private label' }] }, 'current'))
+      .toThrow('Invalid request source')
+  } finally { db.close() }
+})

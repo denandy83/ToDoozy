@@ -4,6 +4,10 @@ All bug fixes and changes to ToDoozy. Most recent first.
 
 ---
 
+## v1.11.2
+
+- **Supabase Usage** — See disk rates, one-hour peaks, system-disk activity alongside swap, and this Mac’s HTTP requests by source and endpoint. Host metrics use the private collector when configured.
+
 ## v1.11.1
 
 - **Safer sharing and invitations** — Access checks protect shared projects and invitation responses; members cannot promote their own roles.

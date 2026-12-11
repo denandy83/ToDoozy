@@ -4,6 +4,10 @@ User-facing changes by date. Most recent first.
 
 ---
 
+## v1.11.2
+
+- Open **Settings → Usage** to see how much Supabase disk activity comes from the system and database volumes, as well as requests from startup and recovery sync, workspace activity, and sign-in on this Mac. The host view uses a separately configured private collector.
+
 ## v1.11.1
 
 - Sharing and invitations have stronger access checks, with safer handling when accounts or projects change.

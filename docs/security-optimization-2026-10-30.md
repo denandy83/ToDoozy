@@ -158,8 +158,9 @@ delete the retained journal, whose recent entries return on restart.
    `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_SERVICE_KEY`.
    Do not copy the key into a new plaintext file merely to run this command.
 4. Take at least two successful samples, 60 seconds apart. The first counter
-   sample has unknown rates. Inspect `host-latest.json` and the app's Logs view
-   for timestamped summaries. Missing/reset counters remain unknown; scrape
+   sample has unknown rates. Open **Settings → Usage** to see system and database
+   disk rates, one-hour peaks, swap activity, and this Mac's HTTP request counts.
+   The screen reads local samples. Missing/reset counters remain unknown; scrape
    failures and samples older than three minutes are marked unavailable/stale;
    timestamps over one minute in the future are also marked stale. After the
    initial two-sample check succeeds, omit `--samples` for continuous collection.

@@ -1900,7 +1900,7 @@ export async function requestSyncCatchUp(context: SyncContext, initialize = fals
   const scoped = await captureSyncContext(() => {
     context.assertCurrent()
     return navigator.onLine && !isSuspended() && !useAuthStore.getState().isOffline
-  })
+  }, 'catch-up')
   if (!await context.isCurrent()) return
   await reconcile(userId, true, initialize, scoped)
 }
